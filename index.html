@@ -1,0 +1,137 @@
+<!doctype html>
+<title>CodingCamp-150925-YudhaPramudia</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<main class="container">
+<header>
+<br>
+<h1>✨ To-Do List</h1>
+<p class="sub">Atur tugasmu dengan tampilan modern dan elegan</p>
+<button id="toggle-dark">🌙 Dark Mode</button>
+</header>
+
+<section id="notif" class="notif" aria-live="polite"></section>
+
+<section class="card form-card">
+    <div class="form-content">
+      <form id="todo-form" autocomplete="off">
+        <div class="row">
+          <label for="task">✍️ Nama Pelajaran</label>
+          <input id="task" name="task" type="text" placeholder="Contoh: Belajar JavaScript" required />
+        </div>
+  
+        <div class="row" style="display:flex;gap:12px;align-items:center;">
+          <div style="flex:1;">
+            <label for="date">📅 Tanggal Tenggat</label>
+            <input id="date" name="date" type="date" required />
+          </div>
+  
+          <div style="width:140px;">
+            <label for="priority">🔖 Prioritas</label>
+            <select id="priority" name="priority" style="width:100%;padding:10px;border-radius:8px;">
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+        </div>
+  
+        <div class="row actions">
+          <button type="submit" id="add-btn">➕ Tambah</button>
+        </div>
+      </form>
+  
+      <div class="form-illustration">
+        <img src="foto/aman.jpg" alt="Ilustrasi tugas" />
+      </div>
+    </div>
+  </section>
+  
+  <section class="card filter-card">
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+      <div style="min-width:280px;">
+        <label for="filter-text">🔍 Filter (kata kunci)</label>
+        <input id="filter-text" type="text" placeholder="Cari task..." />
+      </div>
+  
+      <div style="min-width:160px;">
+        <label for="status-filter">🏷️ Status</label>
+        <select id="status-filter" style="width:100%;padding:10px;border-radius:8px;">
+          <option value="all">Semua</option>
+          <option value="notdone">Belum Beres</option>
+          <option value="done">Beres</option>
+        </select>
+      </div>
+  
+      <div style="min-width:160px;">
+        <label for="priority-filter">🔖 Prioritas</label>
+        <select id="priority-filter" style="width:100%;padding:10px;border-radius:8px;">
+          <option value="all">Semua</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+  
+      <div style="min-width:160px;">
+        <label for="sort-by">↕️ Urutan</label>
+        <select id="sort-by" style="width:100%;padding:10px;border-radius:8px;">
+          <option value="newest">Terlama</option>
+          <option value="oldest">Tercepat</option>
+          <option value="az">A → Z</option>
+          <option value="za">Z → A</option>
+        </select>
+      </div>
+  
+      <div style="align-self:flex-end;">
+        <button id="reset-filter" class="muted">♻️ Reset Filter</button>
+      </div>
+    </div>
+  </section>
+  
+  <section class="card list-card">
+    <h2>📋 Daftar Pelajaran</h2>
+  
+    <p style="color:var(--muted);margin:6px 0 12px;font-weight:600;">
+      ℹ️ Centang menandakan tugas selesai — setelah dicentang akan muncul pilihan untuk menghapus tugas.
+    </p>
+  
+    <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+  
+    <div id="empty" class="empty">
+      <img src="https://cdn-icons-png.flaticon.com/512/4076/4076509.png" alt="Empty illustration" class="empty-img" />
+      <p>Belum ada tugas. Tambah tugas untuk memulai.</p>
+    </div>
+  
+    <div style="margin-top:14px;">
+      <button type="button" id="clear-btn" class="muted">🗑 Bersihkan Semua</button>
+    </div>
+  </section>
+
+<footer>
+<small>Made with Yudha Pramudia for CodingCamp - <code>CodingCamp-[150925]-[YudhaPramudia]</code></small>
+</footer>
+</main>
+<div id="warning-overlay" class="overlay">
+    <div class="overlay-content">
+      <img src="foto/awas.jpg" alt="Awas Jangan Lupa" />
+      <h2>⚠️ Awas jangan lupa tugasnya!</h2>
+    </div>
+  </div>
+<div id="bulk-popout" class="popout hidden" aria-live="polite" aria-hidden="true">
+    <div class="popout-inner">
+      <div class="popout-left">
+        <strong id="popout-count">0</strong>
+        <span style="margin-left:8px;color:var(--muted)">dipilih</span>
+      </div>
+      <div class="popout-actions">
+        <button id="popout-cancel" class="muted">Batal</button>
+        <button id="popout-confirm">Tandai selesai</button>
+      </div>
+    </div>
+  </div>
+  
+<script src="js/script.js"></script>
+</body>
+</html>
